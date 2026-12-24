@@ -3,168 +3,707 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rashid Ali | Portfolio</title>
+  <meta name="description" content="Rashid Ali — Software Engineering Student (MNS UET Multan), Team Lead of Smart Livestock AI (V2), C/C++ & Python Developer portfolio." />
+  <title>Rashid Ali | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070d19;
-      --bg-grad: radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.18), transparent 40%),
-                 radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.14), transparent 42%),
-                 #070d19;
-      --surface: rgba(17, 27, 46, 0.88);
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --emerald: #34d399;
+      --bg-obsidian: #0b0b0d;
+      --bg-elevated: #121216;
+      --bg-card: #16161b;
+      --ivory: #f6f3ec;
+      --ivory-muted: #d6cfc2;
+      --gold: #d4af6a;
+      --gold-soft: rgba(212, 175, 106, 0.24);
+      --border: rgba(212, 175, 106, 0.22);
+      --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg-grad); color: var(--text); line-height: 1.65; padding-bottom: 64px; }
-    a { color: var(--primary); text-decoration: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    body {
+      background: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
-    .hero {
-      margin-top: 32px;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(13, 37, 54, 0.85));
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 11, 13, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      background: rgba(212, 175, 106, 0.08);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover, nav a.active { color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid var(--gold);
+      transition: all 0.22s ease;
+      font-family: var(--font-sans);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0b0b0d;
+      font-weight: 600;
+    }
+
+    .btn-gold:hover { background: #e2c282; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Sections - Always visible */
+    main { width: 100%; }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 84px 22px;
+      border-bottom: 1px solid rgba(212, 175, 106, 0.12);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--ivory);
+    }
+
+    h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.08; margin-bottom: 16px; }
+    h2 { font-size: clamp(1.9rem, 3.5vw, 2.75rem); margin-bottom: 14px; }
+    h3 { font-size: 1.35rem; margin-bottom: 8px; }
+
+    .lead {
+      color: var(--ivory-muted);
+      font-size: 1.02rem;
+      max-width: 66ch;
+      margin-bottom: 24px;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+
+    .portrait-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 44px 28px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 16px;
+      border-radius: 4px;
     }
 
-.avatar {
-      width: 168px; height: 205px; border-radius: 28px;
+    .portrait-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #101014;
+      border: 1px solid var(--gold-soft);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: 50% 22%;
-      border: 3px solid var(--emerald); margin-bottom: 16px;
-      box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.14);
     }
-    h1 { font-size: 2.35rem; font-weight: 700; letter-spacing: 0.3px; }
-    .role { color: var(--emerald); font-weight: 600; margin: 6px 0 12px; font-size: 1.05rem; }
-    .summary { max-width: 680px; margin: 0 auto 24px; color: var(--muted); }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .btn { padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.94rem; transition: 0.2s ease; }
-    .btn-live { background: linear-gradient(135deg, var(--primary), var(--emerald)); color: #05101c; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--primary); }
-
-    section { margin-top: 42px; }
-    h2 {
-      font-size: 1.45rem; margin-bottom: 16px;
-      display: flex; align-items: center; gap: 10px;
+    .portrait-fallback {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 2.2rem;
     }
-    h2::before {
-      content: ""; width: 6px; height: 24px; border-radius: 99px;
-      background: linear-gradient(180deg, var(--primary), var(--emerald));
+
+    .portrait-frame.missing img { display: none; }
+    .portrait-frame.missing .portrait-fallback { display: block; }
+
+    .portrait-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ivory-muted);
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
     }
 
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 24px; margin-bottom: 18px;
-      backdrop-filter: blur(8px);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 4px;
     }
 
-    .pill {
-      display: inline-block; font-size: 0.78rem; font-weight: 600;
-      padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
-      background: rgba(56, 189, 248, 0.14); color: var(--primary);
-    }
-    .pill-ok { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
-
-    .gallery {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px; margin: 18px 0;
-    }
-    .gallery img {
-      width: 100%; height: 260px; object-fit: cover; border-radius: 12px;
-      border: 1px solid var(--border); background: #09121e;
+    .card-icon {
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    ul { list-style: none; color: var(--muted); }
-    ul li { margin-bottom: 7px; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* Project Screens Strip */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .screen-box {
+      background: #101014;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 3px;
+    }
+
+    .screen-box img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+
+    .screen-caption {
+      font-size: 0.78rem;
+      color: var(--ivory-muted);
+    }
+
+    /* Experience */
+    .exp-item {
+      background: var(--bg-card);
+      border-left: 3px solid var(--gold);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .exp-meta {
+      color: var(--gold);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    ul.clean-list {
+      padding-left: 18px;
+      color: var(--ivory-muted);
+      margin-top: 8px;
+    }
+
+    ul.clean-list li { margin-bottom: 6px; }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: #0e0e12;
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      margin-bottom: 14px;
+      border-radius: 2px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--gold);
+      min-height: 22px;
+    }
 
     footer {
-      margin-top: 52px; text-align: center; color: var(--muted);
-      border-top: 1px solid var(--border); padding-top: 24px; font-size: 0.92rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 22px 54px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--ivory-muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .contact-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .screens-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <img src="profile.jpg" alt="Rashid Ali" class="avatar" onerror="this.style.display='none'" />
-      <h1>Rashid Ali</h1>
-      <p class="role">BSc Software Engineering (MNS UET Multan) • Team Lead — Smart Livestock AI (V2)</p>
-      <p class="summary">
-        Building practical educational web apps, structured technical documentation, and collaborative student software projects.
-      </p>
-      <div class="actions">
-        <a class="btn btn-live" href="https://smart-livestock-ai-v2-bqna2ekw624izdi5rt7ep8.streamlit.app" target="_blank" rel="noopener noreferrer">Live Web App ↗</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/rashid-ali-09a7ba456?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn Profile ↗</a>
-        <a class="btn btn-ghost" href="mailto:RASHIDALIKHOSA481@gmail.com">RASHIDALIKHOSA481@gmail.com</a>
-      </div>
-    </header>
-
-    <section>
-      <h2>Featured Project</h2>
-      <div class="card">
-        <span class="pill pill-ok">Deployed • Team Lead</span>
-        <h3>Smart Livestock AI (V2)</h3>
-        <p style="color: var(--muted); margin-top: 6px;">
-          Educational livestock-care Streamlit web app covering preventive care, AI guidance, animal profiles, and biosecurity quizzes.
-        </p>
-        <div class="gallery">
-          <img src="50060.jpg" alt="Smart Livestock AI welcome screen" />
-          <img src="50054.jpg" alt="Smart Livestock AI assistant screen" />
-          <img src="50053.jpg" alt="Smart Livestock AI animal profile form" />
-          <img src="50051.jpg" alt="Smart Livestock AI team screen" />
+  <header>
+    <div class="nav-wrap">
+      <a href="#home" class="brand">
+        <div class="monogram">RA</div>
+        <div>
+          <div class="brand-title">Rashid Ali</div>
+          <div class="brand-sub">MNS UET · 2026</div>
         </div>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          <strong>Team:</strong> Rashid Ali (Team Lead), Muhammad Hasnain, Abdul Wasay Khan, Tahir Shah.
-        </p>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-gold">Hire Me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. Home -->
+    <section id="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">01 · Software Engineering Portfolio</div>
+          <h1>Rashid Ali</h1>
+          <p class="lead">
+            <strong>BS Software Engineering Student (2026 Batch) &amp; Team Lead</strong> — Building structured educational web applications, C/C++ foundations, and clean academic &amp; professional documentation.
+          </p>
+          <p class="lead">
+            Currently studying at Muhammad Nawaz Sharif University of Engineering and Technology (MNS UET), Multan, with hands-on leadership experience on <strong>Smart Livestock AI (V2)</strong>.
+          </p>
+          <div class="cta-row">
+            <a href="#contact" class="btn btn-gold">Hire Me</a>
+            <a href="#projects" class="btn btn-outline">View My Work</a>
+          </div>
+        </div>
+
+        <div class="portrait-card">
+          <div class="portrait-frame" id="portraitFrame">
+            <img id="portraitImg" src="profile.jpg" alt="Rashid Ali portrait" />
+            <div class="portrait-fallback">RA</div>
+          </div>
+          <div class="portrait-actions">
+            <span>Portrait: <code>profile.jpg</code></span>
+            <label for="photoUpload" class="btn btn-outline" style="padding:6px 12px;margin:0;cursor:pointer;">Swap Photo</label>
+            <input type="file" id="photoUpload" accept="image/*" style="display:none;" />
+          </div>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Skills &amp; Documentation</h2>
+    <!-- 02. About Me -->
+    <section id="about">
+      <div class="eyebrow">02 · About Me</div>
+      <h2>Background &amp; Working Philosophy</h2>
+      <p class="lead">
+        Domiciled in Dera Ghazi Khan District and residing in a government student hostel in Multan, I approach software development and academic work with discipline, visual clarity, and team accountability.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">ACADEMIC JOURNEY</div>
+          <h3>MNS UET Multan</h3>
+          <p class="lead" style="margin:0;">First-semester BS Software Engineering (2026 batch), covering Programming Fundamentals (C), Discrete Structures, Calculus &amp; Analytic Geometry, Basic Electronics, and ICT.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">FOUNDATIONS</div>
+          <h3>BISE DG Khan</h3>
+          <p class="lead" style="margin:0;">Intermediate in Computer Science (ICS): 960/1200 marks. Matriculation: 1058/1200 marks.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">LEADERSHIP</div>
+          <h3>Collaborative Delivery</h3>
+          <p class="lead" style="margin:0;">Leading a four-person student team on Smart Livestock AI (V2), coordinating documentation, fallback handling, and clear deliverables.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Services -->
+    <section id="services">
+      <div class="eyebrow">03 · Services</div>
+      <h2>How I Can Support Your Work</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">01 · PYTHON &amp; STREAMLIT</div>
+          <h3>Educational Web Apps</h3>
+          <p class="lead" style="margin:0;">Structured Streamlit applications, study hubs, input fallbacks, and local JSON/SQLite organization.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02 · C &amp; C++</div>
+          <h3>Programming Foundations</h3>
+          <p class="lead" style="margin:0;">Clean lab implementations, logic building, and compiler troubleshooting in C and C++.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03 · DOCUMENT POLISH</div>
+          <h3>Formatting &amp; Presentations</h3>
+          <p class="lead" style="margin:0;">Well-aligned Word documents, Excel sheets, lab manuals, PRDs, and PowerPoint/Canva decks.</p>
+        </div>
+      </div>
+      <div class="cta-row" style="margin-top:24px;">
+        <a href="#contact" class="btn btn-gold">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- 04. Projects -->
+    <section id="projects">
+      <div class="eyebrow">04 · Projects &amp; Portfolio</div>
+      <h2>Featured Work</h2>
+      <div class="card">
+        <div class="card-icon">FLAGSHIP PROJECT · DEPLOYED ON STREAMLIT COMMUNITY CLOUD</div>
+        <h3>Smart Livestock AI (V2)</h3>
+        <p class="lead">
+          Educational livestock-care companion built in Python &amp; Streamlit for farmers, livestock owners, and students—featuring health/biosecurity guidance, AI Assistant (text, voice, photo input options), Animal Profile tracking, and team credits.
+        </p>
+        <p class="lead" style="font-size:0.92rem;">
+          <strong>Team Credits:</strong> Rashid Ali (Software Developer / Team Lead), Muhammad Hasnain (Team Member), Abdul Wasay Khan (Team Member), Tahir Shah (Team Member).
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">Educational AI UI</span>
+          <span class="tag">[Add Live URL Placeholder]</span>
+        </div>
+
+        <div class="screens-grid">
+          <div class="screen-box">
+            <img src="50051.jpg" alt="Smart Livestock AI Welcome screen" onerror="this.style.opacity='0.25'" />
+            <div class="screen-caption">Welcome &amp; Care Overview (<code>50051.jpg</code>)</div>
+          </div>
+          <div class="screen-box">
+            <img src="50053.jpg" alt="Smart Livestock AI Assistant screen" onerror="this.style.opacity='0.25'" />
+            <div class="screen-caption">AI Assistant &amp; Inputs (<code>50053.jpg</code>)</div>
+          </div>
+          <div class="screen-box">
+            <img src="50054.jpg" alt="Smart Livestock AI Animal Profile screen" onerror="this.style.opacity='0.25'" />
+            <div class="screen-caption">Animal Profile Form (<code>50054.jpg</code>)</div>
+          </div>
+          <div class="screen-box">
+            <img src="50060.jpg" alt="Smart Livestock AI Meet the Team screen" onerror="this.style.opacity='0.25'" />
+            <div class="screen-caption">Meet the Team (<code>50060.jpg</code>)</div>
+          </div>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
-          <span class="pill">Technical</span>
-          <h3>Programming &amp; Web</h3>
-          <ul>
-            <li>• C &amp; C++ (Coursework / Foundational)</li>
-            <li>• Python &amp; Streamlit (Introductory)</li>
-          </ul>
+          <div class="card-icon">ACADEMIC TOOL</div>
+          <h3>Class Study &amp; Lecture Hub (BSc SE 2026)</h3>
+          <p class="lead" style="margin:0;">Centralized Python &amp; Streamlit study hub with local JSON/SQLite storage for first-semester notes and resources.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">SQLite / JSON</span>
+          </div>
         </div>
         <div class="card">
-          <span class="pill">Academic &amp; Office</span>
-          <h3>MS Office &amp; Slides</h3>
-          <ul>
-            <li>• Word, Excel &amp; PowerPoint</li>
-            <li>• Physics of MOS Transistor Deck &amp; Study Hub</li>
-          </ul>
+          <div class="card-icon">LABS &amp; DOCUMENTATION</div>
+          <h3>C/C++ Labs &amp; ICT Manuals</h3>
+          <p class="lead" style="margin:0;">Compiled programming exercises, structured lab manuals, and presentation materials.</p>
+          <div class="tags">
+            <span class="tag">C / C++</span>
+            <span class="tag">MS Word</span>
+            <span class="tag">PowerPoint</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Usman Company</h2>
-      <div class="card">
-        <span class="pill">Early / Finalizing Stage</span>
-        <p style="color: var(--muted);">
-          Student-led freelancing and documentation workflow in preparation for academic collaborations and entry-level projects.
-        </p>
+    <!-- 05. Skills -->
+    <section id="skills">
+      <div class="eyebrow">05 · Skills &amp; Expertise</div>
+      <h2>Technical &amp; Operational Toolkit</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Programming</h3>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">C++</span>
+            <span class="tag">Python</span>
+            <span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>IDEs &amp; Environments</h3>
+          <div class="tags">
+            <span class="tag">Dev-C++</span>
+            <span class="tag">Code::Blocks</span>
+            <span class="tag">Turbo C++</span>
+            <span class="tag">GitHub / Streamlit Cloud</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Office &amp; Design</h3>
+          <div class="tags">
+            <span class="tag">MS Word</span>
+            <span class="tag">Excel</span>
+            <span class="tag">PowerPoint</span>
+            <span class="tag">WPS Office</span>
+            <span class="tag">Canva</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <footer>
-      Email: <a href="mailto:RASHIDALIKHOSA481@gmail.com">RASHIDALIKHOSA481@gmail.com</a> •
-      LinkedIn: <a href="https://www.linkedin.com/in/rashid-ali-09a7ba456?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">Rashid Ali</a>
-    </footer>
-  </div>
+    <!-- 06. Work Experience -->
+    <section id="experience">
+      <div class="eyebrow">06 · Work Experience</div>
+      <h2>Roles &amp; Applications</h2>
+      <div class="exp-item">
+        <div class="exp-meta">Team Lead · Smart Livestock AI (V2) · Dec 2026</div>
+        <h3>Student Software Development Project</h3>
+        <ul class="clean-list">
+          <li>Led a four-person team through deployment on Streamlit Community Cloud and faculty evaluation.</li>
+          <li>Coordinated post-review refinements, scope focus, fallback handling, and PRD documentation.</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">Applicant · Part-Time Evening Composing (4:00 PM – 8:00 PM) · Multan</div>
+        <h3>Muslim Public Higher Secondary School (Jumma Wala Campus)</h3>
+        <ul class="clean-list">
+          <li>Applied for part-time composing and document preparation aligned with evening availability.</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">Applicant · Health and Population Department</div>
+        <h3>Assistant Role Application</h3>
+        <ul class="clean-list">
+          <li>Submitted application and supporting documentation; [Add final status / dates].</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. Contact -->
+    <section id="contact">
+      <div class="eyebrow">07 · Contact</div>
+      <h2>Start a Conversation</h2>
+      <div class="contact-grid">
+        <form id="contactForm" class="card">
+          <label for="senderName">Your Name</label>
+          <input id="senderName" name="name" type="text" required placeholder="Enter your name" />
+
+          <label for="senderEmail">Email Address</label>
+          <input id="senderEmail" name="email" type="email" required placeholder="name@example.com" />
+
+          <label for="senderMsg">Project Details</label>
+          <textarea id="senderMsg" name="message" rows="4" required placeholder="Share your project scope or inquiry"></textarea>
+
+          <button type="submit" class="btn btn-gold">Send Inquiry</button>
+          <div class="status-msg" id="formStatus" role="status"></div>
+        </form>
+
+        <div class="card">
+          <h3>Direct Channels</h3>
+          <p class="lead" style="font-size:0.95rem;">Location: Multan / Dera Ghazi Khan, Pakistan</p>
+          <ul class="clean-list">
+            <li><strong>Email:</strong> [Add Verified Email Placeholder]</li>
+            <li><strong>WhatsApp:</strong> [Add WhatsApp Number Placeholder]</li>
+            <li><strong>LinkedIn:</strong> [Add LinkedIn URL Placeholder]</li>
+            <li><strong>GitHub:</strong> [Add GitHub Repository URL Placeholder]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 Rashid Ali · All rights reserved.</div>
+    <div>Black · Ivory White · Champagne Gold Portfolio</div>
+  </footer>
+
+  <script>
+    // Portrait fallback & local file swap (works offline / file://)
+    const portraitFrame = document.getElementById('portraitFrame');
+    const portraitImg = document.getElementById('portraitImg');
+    const photoUpload = document.getElementById('photoUpload');
+
+    portraitImg.addEventListener('error', () => {
+      portraitFrame.classList.add('missing');
+    });
+
+    photoUpload.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        portraitImg.src = ev.target.result;
+        portraitFrame.classList.remove('missing');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Contact form feedback
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      statusEl.textContent = `Thank you, ${name}. Connect your backend/Formspree endpoint or use the direct links to dispatch.`;
+      form.reset();
+    });
+
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach((sec) => {
+        if (window.scrollY >= sec.offsetTop - 160) current = sec.id;
+      });
+      navLinks.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+      });
+    }, { passive: true });
+  </script>
 </body>
 </html>
