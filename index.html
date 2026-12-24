@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rashid Ali | Portfolio</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.18), transparent 40%),
+                 radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.14), transparent 42%),
+                 #070d19;
+      --surface: rgba(17, 27, 46, 0.88);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --emerald: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg-grad); color: var(--text); line-height: 1.65; padding-bottom: 64px; }
+    a { color: var(--primary); text-decoration: none; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    .hero {
+      margin-top: 32px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(13, 37, 54, 0.85));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .avatar {
+      width: 132px; height: 132px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--emerald); margin-bottom: 16px;
+      box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.14);
+    }
+
+    h1 { font-size: 2.35rem; font-weight: 700; letter-spacing: 0.3px; }
+    .role { color: var(--emerald); font-weight: 600; margin: 6px 0 12px; font-size: 1.05rem; }
+    .summary { max-width: 680px; margin: 0 auto 24px; color: var(--muted); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn { padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.94rem; transition: 0.2s ease; }
+    .btn-live { background: linear-gradient(135deg, var(--primary), var(--emerald)); color: #05101c; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--primary); }
+
+    section { margin-top: 42px; }
+    h2 {
+      font-size: 1.45rem; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    h2::before {
+      content: ""; width: 6px; height: 24px; border-radius: 99px;
+      background: linear-gradient(180deg, var(--primary), var(--emerald));
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .pill {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+      background: rgba(56, 189, 248, 0.14); color: var(--primary);
+    }
+    .pill-ok { background: rgba(52, 211, 153, 0.15); color: var(--emerald); }
+
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px; margin: 18px 0;
+    }
+    .gallery img {
+      width: 100%; height: 260px; object-fit: cover; border-radius: 12px;
+      border: 1px solid var(--border); background: #09121e;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    ul { list-style: none; color: var(--muted); }
+    ul li { margin-bottom: 7px; }
+
+    footer {
+      margin-top: 52px; text-align: center; color: var(--muted);
+      border-top: 1px solid var(--border); padding-top: 24px; font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="profile.jpg" alt="Rashid Ali" class="avatar" onerror="this.style.display='none'" />
+      <h1>Rashid Ali</h1>
+      <p class="role">BSc Software Engineering (MNS UET Multan) • Team Lead — Smart Livestock AI (V2)</p>
+      <p class="summary">
+        Building practical educational web apps, structured technical documentation, and collaborative student software projects.
+      </p>
+      <div class="actions">
+        <a class="btn btn-live" href="https://smart-livestock-ai-v2-bqna2ekw624izdi5rt7ep8.streamlit.app" target="_blank" rel="noopener noreferrer">Live Web App ↗</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/rashid-ali-09a7ba456?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn Profile ↗</a>
+        <a class="btn btn-ghost" href="mailto:RASHIDALIKHOSA481@gmail.com">RASHIDALIKHOSA481@gmail.com</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Featured Project</h2>
+      <div class="card">
+        <span class="pill pill-ok">Deployed • Team Lead</span>
+        <h3>Smart Livestock AI (V2)</h3>
+        <p style="color: var(--muted); margin-top: 6px;">
+          Educational livestock-care Streamlit web app covering preventive care, AI guidance, animal profiles, and biosecurity quizzes.
+        </p>
+        <div class="gallery">
+          <img src="50060.jpg" alt="Smart Livestock AI welcome screen" />
+          <img src="50054.jpg" alt="Smart Livestock AI assistant screen" />
+          <img src="50053.jpg" alt="Smart Livestock AI animal profile form" />
+          <img src="50051.jpg" alt="Smart Livestock AI team screen" />
+        </div>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          <strong>Team:</strong> Rashid Ali (Team Lead), Muhammad Hasnain, Abdul Wasay Khan, Tahir Shah.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills &amp; Documentation</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill">Technical</span>
+          <h3>Programming &amp; Web</h3>
+          <ul>
+            <li>• C &amp; C++ (Coursework / Foundational)</li>
+            <li>• Python &amp; Streamlit (Introductory)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill">Academic &amp; Office</span>
+          <h3>MS Office &amp; Slides</h3>
+          <ul>
+            <li>• Word, Excel &amp; PowerPoint</li>
+            <li>• Physics of MOS Transistor Deck &amp; Study Hub</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Usman Company</h2>
+      <div class="card">
+        <span class="pill">Early / Finalizing Stage</span>
+        <p style="color: var(--muted);">
+          Student-led freelancing and documentation workflow in preparation for academic collaborations and entry-level projects.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      Email: <a href="mailto:RASHIDALIKHOSA481@gmail.com">RASHIDALIKHOSA481@gmail.com</a> •
+      LinkedIn: <a href="https://www.linkedin.com/in/rashid-ali-09a7ba456?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">Rashid Ali</a>
+    </footer>
+  </div>
+</body>
+</html>
